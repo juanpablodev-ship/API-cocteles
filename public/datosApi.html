@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfterParty Cocktails</title>
+  <style>
+    /* === Fondo animado tipo discoteca === */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
+    }
+
+    /* Capa animada de luces */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.2), transparent 70%),
+        radial-gradient(circle at 80% 30%, rgba(255, 0, 255, 0.2), transparent 70%),
+        radial-gradient(circle at 50% 80%, rgba(255, 255, 0, 0.15), transparent 70%);
+      animation: moveLights 10s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes moveLights {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(-20%, -10%) rotate(10deg);
+      }
+    }
+
+    h1 {
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      font-size: 2.5em;
+      margin-top: 40px;
+      margin-bottom: 30px;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      width: 90%;
+      margin: auto;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #00ffff;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #aaa;
+      font-size: 0.9em;
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+
+    /* === Modal === */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 80px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: rgba(0, 0, 0, 0.7);
+      margin: auto;
+      padding: 20px;
+      border: 2px solid #00ffff;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 15px;
+      color: #fff;
+      box-shadow: 0 0 25px #00ffff;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal h2 {
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    .close {
+      color: #00ffff;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #fff;
+    }
+
+    ul {
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🍸 AfterParty Cocktails 🍹</h1>
+
+  <div class="card-container">
+    
+  <div class="card" onclick="showRecipe(11390)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/jrhn1q1504884469.jpg" alt="Frozen Mint Daiquiri">
+    <h3>Frozen Mint Daiquiri</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(11024)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/xutuqs1483388296.jpg" alt="Almond Joy">
+    <h3>Almond Joy</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(11961)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/wxvupx1441553911.jpg" alt="Port And Starboard">
+    <h3>Port And Starboard</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(17120)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/rz5aun1504389701.jpg" alt="Brain Fart">
+    <h3>Brain Fart</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(13751)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/ck6d0p1504388696.jpg" alt="Cuba Libra">
+    <h3>Cuba Libra</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(17177)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/uwstrx1472406058.jpg" alt="Dark Caipirinha">
+    <h3>Dark Caipirinha</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(11021)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/uwvyts1483387934.jpg" alt="Allegheny">
+    <h3>Allegheny</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(16295)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/usuvvr1472719118.jpg" alt="Bleeding Surgeon">
+    <h3>Bleeding Surgeon</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(11028)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/vvop4w1493069934.jpg" alt="Amaretto Stinger">
+    <h3>Amaretto Stinger</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(17187)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/52weey1606772672.jpg" alt="Derby">
+    <h3>Derby</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(16403)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/wwuvxv1472668899.jpg" alt="Black and Brown">
+    <h3>Black and Brown</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(11368)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/mwko4q1582482903.jpg" alt="Flying Dutchman">
+    <h3>Flying Dutchman</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(11338)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/dhvr7d1504519752.jpg" alt="English Highball">
+    <h3>English Highball</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(12734)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/q7w4xu1487603180.jpg" alt="Chocolate Drink">
+    <h3>Chocolate Drink</h3>
+  </div>
+
+  <div class="card" onclick="showRecipe(17122)">
+    <img src="https://www.thecocktaildb.com/images/media/drink/qupuyr1441210090.jpg" alt="Royal Bitch">
+    <h3>Royal Bitch</h3>
+  </div>
+
+  </div>
+
+  <footer>Powered by TheCocktailDB API 🪩</footer>
+
+  <!-- Modal -->
+  <div id="cocktailModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <img id="modalImage" width="200" style="border-radius: 10px; margin: 10px 0;">
+      <h3>Ingredientes:</h3>
+      <ul id="modalIngredients"></ul>
+      <h3>Instrucciones:</h3>
+      <p id="modalInstructions"></p>
+    </div>
+  </div>
+
+  <script>
+    // Mostrar receta
+    async function showRecipe(id) {
+      const res = await fetch(`https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=${id}`);
+      const data = await res.json();
+      const drink = data.drinks[0];
+
+      document.getElementById('modalTitle').textContent = drink.strDrink;
+      document.getElementById('modalImage').src = drink.strDrinkThumb;
+      document.getElementById('modalInstructions').textContent = drink.strInstructions;
+
+      const ingredientsList = document.getElementById('modalIngredients');
+      ingredientsList.innerHTML = '';
+      for (let i = 1; i <= 15; i++) {
+        const ingredient = drink[`strIngredient${i}`];
+        const measure = drink[`strMeasure${i}`];
+        if (ingredient) {
+          const li = document.createElement('li');
+          li.textContent = `${measure || ''} ${ingredient}`;
+          ingredientsList.appendChild(li);
+        }
+      }
+
+      document.getElementById('cocktailModal').style.display = 'block';
+    }
+
+    document.querySelector('.close').onclick = function () {
+      document.getElementById('cocktailModal').style.display = 'none';
+    };
+
+    window.onclick = function (event) {
+      const modal = document.getElementById('cocktailModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>
